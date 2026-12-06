@@ -1,0 +1,1 @@
+MySQL is an open-source relational database management system. It stores data in structured tables and uses Structured Query Language (SQL) for querying, managing, and updating records.

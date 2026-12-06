@@ -1,0 +1,1 @@
+Machine learning is a branch of artificial intelligence where computers learn patterns from data without being explicitly programmed. It powers recommendation engines, computer vision, and speech recognition.
