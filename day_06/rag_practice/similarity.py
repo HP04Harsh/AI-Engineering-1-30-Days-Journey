@@ -16,3 +16,5 @@ def cosine_similarity(vec1, vec2):
     if magnitude1 == 0 or magnitude2 == 0:
         return 0.0
     return dot_product / (magnitude1 * magnitude2)    
+
+    

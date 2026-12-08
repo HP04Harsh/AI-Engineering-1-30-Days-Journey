@@ -17,6 +17,7 @@ env/
 # Generated RAG caches
 rag_cache.json
 cache.json
+day_11/confidential.db
 
 # Test, build, and editor artifacts
 .pytest_cache/

@@ -2,7 +2,7 @@
 
 A hands-on learning repository for building AI assistants and agents in Python. The daily projects progress from basic Groq-powered chat to conversational memory, personas, tool calling, retrieval-augmented generation (RAG), tool planning, and the Model Context Protocol (MCP).
 
-> This repository currently contains projects through **Day 08**. New daily projects can be added as the journey continues.
+> This repository currently contains projects through **Day 11**. New daily projects can be added as the journey continues.
 
 ## Learning path
 
@@ -16,6 +16,9 @@ A hands-on learning repository for building AI assistants and agents in Python. 
 | 06 | RAG experiments | Compare document retrieval, embeddings, cosine similarity, and semantic caching |
 | 07 | Tool-planning agent | Choose between utility tools and direct assistant responses |
 | 08 | MCP utilities | Define a FastMCP server and an asynchronous client manager |
+| 09 | MCP agent loop | Plan and execute tool calls through an MCP client |
+| 10 | Task decomposition | Break requests into subtasks before execution |
+| 11 | Semantic memory | Retrieve relevant past conversations using embeddings |
 
 Day 06 includes two implementations:
 
@@ -108,7 +111,13 @@ day_06/
   simple_rag/           RAG with semantic response caching
 day_07/                 Tool-planning agent and utilities
 day_08/                 FastMCP utility server and client manager
+day_09/                 MCP-powered planning and execution agent
+day_09_revise/          Revised Day 09 agent
+day_10/                 Agent with task decomposition
+day_11/                 Agent with persistent semantic memory
 ```
+
+Day 11 creates a local SQLite database (`confidential.db`) for stored memories; it is not tracked by Git.
 
 ## Notes
 
