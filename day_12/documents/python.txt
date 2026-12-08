@@ -1,0 +1,9 @@
+Python is a high-level, interpreted programming language. Python was created by Guido van Rossum and was first released in 1991. It emphasizes code readability and uses significant indentation.
+
+Python is widely used in data science, machine learning, web development, and automation. Popular Python libraries include NumPy for numerical computing, Pandas for data analysis, and Matplotlib for visualization.
+
+In Python object-oriented programming, classes are used to create objects. The __init__ method is a special constructor method in Python classes that automatically initializes a new object's attributes when it is created.
+
+For AI agents and tool calling, developers use protocols like MCP (Model Context Protocol). FastMCP is a popular library in Python that allows AI applications to easily build and connect with MCP servers and execute tools like generate_password or get_weather.
+
+Memory management in Python involves a private heap containing all Python objects and data structures. The Python memory manager has an inbuilt garbage collector which recycles unused memory automatically.

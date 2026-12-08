@@ -2,7 +2,7 @@
 
 A hands-on learning repository for building AI assistants and agents in Python. The daily projects progress from basic Groq-powered chat to conversational memory, personas, tool calling, retrieval-augmented generation (RAG), tool planning, and the Model Context Protocol (MCP).
 
-> This repository currently contains projects through **Day 11**. New daily projects can be added as the journey continues.
+> This repository currently contains projects through **Day 12**. New daily projects can be added as the journey continues.
 
 ## Learning path
 
@@ -19,6 +19,7 @@ A hands-on learning repository for building AI assistants and agents in Python. 
 | 09 | MCP agent loop | Plan and execute tool calls through an MCP client |
 | 10 | Task decomposition | Break requests into subtasks before execution |
 | 11 | Semantic memory | Retrieve relevant past conversations using embeddings |
+| 12 | Advanced RAG | Combine semantic and keyword search with LLM-based reranking |
 
 Day 06 includes two implementations:
 
@@ -39,7 +40,7 @@ From the repository root, create and activate a virtual environment:
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-python -m pip install groq python-dotenv requests fastembed fastmcp
+python -m pip install groq python-dotenv requests fastembed fastmcp chromadb
 ```
 
 Create a `.env` file **inside the day folder you plan to run** (for example, `day_01/.env`):
@@ -98,6 +99,17 @@ python .\server.py
 
 The server exposes `get_current_time`, `roll_dice`, and `generate_password`. `mcpclient.py` provides an asynchronous `MCPClientManager` for connecting to the server, discovering tools, and calling them; it is a module, not a standalone command-line client.
 
+### Day 12: Advanced RAG
+
+Run the RAG assistant from its project directory:
+
+```powershell
+Set-Location .\day_12
+python .\main.py
+```
+
+The project reads `documents/python.txt` and creates a local Chroma database (`chroma.db`) for indexed chunks. The database is generated at runtime and is intentionally excluded from Git.
+
 ## Repository layout
 
 ```text
@@ -115,6 +127,7 @@ day_09/                 MCP-powered planning and execution agent
 day_09_revise/          Revised Day 09 agent
 day_10/                 Agent with task decomposition
 day_11/                 Agent with persistent semantic memory
+day_12/                 Advanced RAG with hybrid search and reranking
 ```
 
 Day 11 creates a local SQLite database (`confidential.db`) for stored memories; it is not tracked by Git.
