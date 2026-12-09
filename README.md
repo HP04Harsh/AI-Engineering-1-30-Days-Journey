@@ -2,7 +2,7 @@
 
 A hands-on learning repository for building AI assistants and agents in Python. The daily projects progress from basic Groq-powered chat to conversational memory, personas, tool calling, retrieval-augmented generation (RAG), tool planning, and the Model Context Protocol (MCP).
 
-> This repository currently contains projects through **Day 12**. New daily projects can be added as the journey continues.
+> This repository currently contains projects through **Day 17**.
 
 ## Learning path
 
@@ -20,6 +20,11 @@ A hands-on learning repository for building AI assistants and agents in Python. 
 | 10 | Task decomposition | Break requests into subtasks before execution |
 | 11 | Semantic memory | Retrieve relevant past conversations using embeddings |
 | 12 | Advanced RAG | Combine semantic and keyword search with LLM-based reranking |
+| 13 | MCP tool agent | Plan and execute requests using MCP time and weather tools |
+| 14 | Multi-agent coding workflow | Coordinate research, coding, and review agents |
+| 15 | Guarded multi-agent system | Add task validation, tool permissions, retries, and review limits |
+| 16 | LangGraph MCP agent | Run an interruptible agent workflow with human approval |
+| 17 | CrewAI workflow | Pass a user-provided topic through sequential research, coding, and review tasks |
 
 Day 06 includes two implementations:
 
@@ -28,7 +33,7 @@ Day 06 includes two implementations:
 
 ## Requirements
 
-- Python 3.10 or newer
+- Python 3.10 or newer (Day 16 requires Python 3.11 or newer for async LangGraph interrupts)
 - A [Groq API key](https://console.groq.com/keys) for the Groq-powered projects (Days 01–07)
 - Internet access for API calls, weather lookups, and the first-time FastEmbed model download
 
@@ -40,7 +45,7 @@ From the repository root, create and activate a virtual environment:
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-python -m pip install groq python-dotenv requests fastembed fastmcp chromadb
+python -m pip install groq python-dotenv requests fastembed fastmcp chromadb langgraph crewai
 ```
 
 Create a `.env` file **inside the day folder you plan to run** (for example, `day_01/.env`):
@@ -110,6 +115,29 @@ python .\main.py
 
 The project reads `documents/python.txt` and creates a local Chroma database (`chroma.db`) for indexed chunks. The database is generated at runtime and is intentionally excluded from Git.
 
+### Days 13–17: Agent workflows
+
+Run each project from its own directory:
+
+```powershell
+Set-Location .\day_13
+python .\assistant.py
+
+Set-Location ..\day_14
+python .\assistant.py
+
+Set-Location ..\day_15
+python .\main.py
+
+Set-Location ..\day_16
+python .\main.py
+
+Set-Location ..\day_17
+python .\main.py
+```
+
+Days 13–17 use Groq; Day 16 uses LangGraph and requires Python 3.11 or newer, and Day 17 uses CrewAI. Add `GROQ_API_KEY` and, where needed, `GROQ_MODEL` to the `.env` file in the project directory. Day 17 asks for a topic and passes it into the CrewAI task descriptions.
+
 ## Repository layout
 
 ```text
@@ -128,6 +156,11 @@ day_09_revise/          Revised Day 09 agent
 day_10/                 Agent with task decomposition
 day_11/                 Agent with persistent semantic memory
 day_12/                 Advanced RAG with hybrid search and reranking
+day_13/                 MCP-powered planning and execution agent
+day_14/                 Research, coding, and review agent workflow
+day_15/                 Guarded multi-agent system with validation
+day_16/                 LangGraph MCP agent with human approval
+day_17/                 Sequential CrewAI research, coding, and review workflow
 ```
 
 Day 11 creates a local SQLite database (`confidential.db`) for stored memories; it is not tracked by Git.
